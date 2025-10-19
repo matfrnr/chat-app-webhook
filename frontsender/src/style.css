@@ -1,0 +1,548 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Animations from the first style */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.2), 0 0 40px rgba(102, 126, 234, 0.15),
+        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(102, 126, 234, 0.4), 0 0 80px rgba(102, 126, 234, 0.2),
+        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    }
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(102, 126, 234, 0.8), 0 0 20px rgba(102, 126, 234, 0.6),
+        0 0 30px rgba(102, 126, 234, 0.4);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(102, 126, 234, 1), 0 0 40px rgba(102, 126, 234, 0.8),
+        0 0 60px rgba(102, 126, 234, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes float3d {
+    0%, 100% {
+        transform: perspective(1000px) translateZ(0px) translateY(0px) rotateX(0deg);
+    }
+    50% {
+        transform: perspective(1000px) translateZ(50px) translateY(-30px) rotateX(5deg);
+    }
+}
+
+@keyframes tiltShift {
+    0%, 100% {
+        transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+    }
+    50% {
+        transform: perspective(1200px) rotateY(5deg) rotateX(-2deg);
+    }
+}
+
+body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(
+            ellipse at top,
+            #1e2a78 0%,
+            #2a1e78 40%,
+            #000 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    perspective: 2000px;
+    transform-style: preserve-3d;
+}
+
+/* Particle background effect */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+            0deg,
+            rgba(102, 126, 234, 0.04) 0px,
+            transparent 2px,
+            transparent 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+    animation: float 20s ease-in-out infinite;
+}
+
+.particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+}
+
+.particle-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(
+            circle,
+            rgba(102, 126, 234, 0.15) 0%,
+            rgba(118, 75, 162, 0.1) 50%,
+            transparent 70%
+    );
+    top: 10%;
+    left: 20%;
+    animation: float 8s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.particle-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+            circle,
+            rgba(102, 126, 234, 0.15) 0%,
+            rgba(150, 75, 255, 0.1) 50%,
+            transparent 70%
+    );
+    top: 60%;
+    right: 15%;
+    animation: float 10s ease-in-out infinite 2s;
+    transform-style: preserve-3d;
+}
+
+main {
+    background: rgba(30, 42, 120, 0.75);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 32px;
+    border: 3px solid rgba(102, 126, 234, 0.35);
+    box-shadow: 0 25px 80px 0 rgba(102, 126, 234, 0.25),
+    0 50px 150px 0 rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(102, 126, 234, 0.15),
+    inset 0 0 100px rgba(0, 0, 0, 0.7), inset 0 -5px 60px rgba(102, 126, 234, 0.08);
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    animation: glow 4s ease-in-out infinite, float3d 8s ease-in-out infinite,
+    tiltShift 10s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(
+            45deg,
+            rgba(102, 126, 234, 0.4),
+            rgba(118, 75, 162, 0.4),
+            rgba(150, 75, 255, 0.4),
+            rgba(255, 75, 162, 0.4)
+    );
+    background-size: 400% 400%;
+    border-radius: 32px;
+    z-index: -1;
+    opacity: 0;
+    filter: blur(20px);
+    animation: gradientShift 8s ease infinite;
+    transition: opacity 0.6s ease;
+}
+
+main:hover {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateZ(40px) scale(1.02);
+    box-shadow: 0 35px 120px 0 rgba(102, 126, 234, 0.4),
+    0 60px 200px 0 rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(102, 126, 234, 0.25),
+    inset 0 0 120px rgba(0, 0, 0, 0.8), inset 0 -5px 80px rgba(102, 126, 234, 0.12);
+}
+
+main:hover::before {
+    opacity: 0.5;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(
+            135deg,
+            #667eea 0%,
+            #764ba2 25%,
+            #00ccff 50%,
+            #667eea 75%,
+            #667eea 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+    animation: gradientShift 4s ease infinite, neonPulse 2s ease-in-out infinite;
+    text-transform: uppercase;
+    font-family: "JetBrains Mono", monospace;
+    text-align: center;
+    transform-style: preserve-3d;
+    transform: perspective(800px) translateZ(30px);
+    filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.6))
+    drop-shadow(0 10px 40px rgba(102, 126, 234, 0.4))
+    drop-shadow(0 0 80px rgba(118, 75, 162, 0.3));
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+h1::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(
+            135deg,
+            rgba(102, 126, 234, 0.3) 0%,
+            rgba(118, 75, 162, 0.3) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(20px);
+    transform: translateZ(-20px);
+}
+
+h1:hover {
+    transform: perspective(800px) translateZ(50px) scale(1.05);
+    filter: drop-shadow(0 0 50px rgba(102, 126, 234, 0.9))
+    drop-shadow(0 15px 60px rgba(102, 126, 234, 0.6))
+    drop-shadow(0 0 100px rgba(118, 75, 162, 0.5));
+}
+
+.input-group {
+    margin-bottom: 25px;
+    animation: fadeInUp 0.6s ease-out backwards;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) translateZ(10px);
+}
+
+.input-group:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.input-group:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: perspective(1000px) translateY(20px) translateZ(0px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1000px) translateY(0px) translateZ(10px);
+    }
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(102, 126, 234, 0.9);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: "JetBrains Mono", monospace;
+    text-shadow: 0 0 10px rgba(102, 126, 234, 0.4);
+}
+
+input {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 16px;
+    font-family: "JetBrains Mono", monospace;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 14px;
+    color: #667eea;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: inset 0 3px 15px rgba(0, 0, 0, 0.9),
+    0 5px 20px rgba(102, 126, 234, 0.1);
+    transform-style: preserve-3d;
+    transform: perspective(800px) translateZ(0px);
+}
+
+input::placeholder {
+    color: rgba(102, 126, 234, 0.35);
+}
+
+input:focus {
+    border: 2px solid rgba(102, 126, 234, 0.9);
+    background: rgba(0, 0, 0, 0.95);
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.5), 0 10px 50px rgba(118, 75, 162, 0.3),
+    inset 0 3px 20px rgba(0, 0, 0, 0.95);
+    color: #e6e6ff;
+    transform: perspective(800px) translateZ(15px) scale(1.01);
+}
+
+input:hover {
+    border-color: rgba(102, 126, 234, 0.6);
+}
+
+button {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #00ccff 100%);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.45), 0 0 60px rgba(102, 126, 234, 0.35),
+    0 15px 40px rgba(118, 75, 162, 0.2), inset 0 -3px 10px rgba(0, 0, 0, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: "JetBrains Mono", monospace;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform: perspective(800px) translateZ(10px);
+    animation: gradientShift 5s ease infinite;
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent
+    );
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+}
+
+button:hover {
+    transform: perspective(800px) translateZ(30px) translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(102, 126, 234, 0.7), 0 0 100px rgba(102, 126, 234, 0.5),
+    0 25px 70px rgba(118, 75, 162, 0.4), inset 0 -3px 15px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.2);
+}
+
+button:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+button:active {
+    transform: perspective(800px) translateZ(5px) scale(0.97);
+}
+
+.status-container {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 2px solid rgba(102, 126, 234, 0.35);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: inset 0 3px 20px rgba(0, 0, 0, 0.9),
+    0 8px 30px rgba(102, 126, 234, 0.25), 0 0 50px rgba(118, 75, 162, 0.15);
+    transform-style: preserve-3d;
+    transform: perspective(1000px) translateZ(15px);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out 0.4s backwards;
+}
+
+.status-container:hover {
+    transform: perspective(1000px) translateZ(25px) scale(1.01);
+    border-top-color: rgba(102, 126, 234, 0.6);
+    box-shadow: inset 0 3px 25px rgba(0, 0, 0, 0.95),
+    0 12px 45px rgba(102, 126, 234, 0.4), 0 0 70px rgba(118, 75, 162, 0.25);
+}
+
+.status-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(102, 126, 234, 0.1),
+            transparent
+    );
+    animation: shimmer 3s infinite;
+}
+
+.status-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(102, 126, 234, 0.9);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: "JetBrains Mono", monospace;
+    text-shadow: 0 0 10px rgba(102, 126, 234, 0.4);
+}
+
+#status {
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    font-family: "JetBrains Mono", monospace;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) translateZ(10px);
+    text-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+}
+
+#status::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent
+    );
+    transition: left 0.5s;
+}
+
+#status.loading::before {
+    animation: shimmer 1.5s infinite;
+}
+
+/* Status states with neon effects */
+#status.ready {
+    background: rgba(30, 42, 120, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.6);
+    color: #e6e6ff;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.9);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+#status.loading {
+    background: rgba(50, 50, 50, 0.8);
+    border: 2px solid rgba(255, 193, 7, 0.6);
+    color: #fff3cd;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.9);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+#status.success {
+    background: rgba(30, 80, 50, 0.8);
+    border: 2px solid rgba(76, 175, 80, 0.6);
+    color: #d4edda;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.9);
+    animation: successBounce 0.6s ease-out;
+}
+
+#status.error {
+    background: rgba(80, 30, 50, 0.8);
+    border: 2px solid rgba(244, 67, 54, 0.6);
+    color: #f8d7da;
+    box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.9);
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    main {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    input, button {
+        font-size: 14px;
+        padding: 15px;
+    }
+}
